@@ -1,0 +1,2 @@
+import { createCanvas } from './src/lib.mjs'; import { EV } from './src/babak.mjs'; import { bunyiKata } from './src/sarikata.mjs'; import { TM } from './src/lib.mjs'; import fs from 'fs';
+const c = createCanvas(16, 16).getContext('2d'), o = [...EV, ...bunyiKata(c)]; for (const b of TM.babak.slice(1)) o.push({ t: b.mula + .08, id: 'whoosh-medium-medium', g: -2 }); o.sort((a, b) => a.t - b.t); fs.writeFileSync('peristiwa.json', JSON.stringify(o)); console.log(o.length, 'peristiwa bunyi');

@@ -6,6 +6,7 @@ Kod untuk video pendek 1080x1920 dalam Bahasa Melayu. Animasi dilukis dengan Nod
 |---|---|---|
 | `video-soya/` | Mitos soy protein dan gyno | Siap |
 | `video-soya/kucing/` | Soy protein lawan kucing | Dalam pembuatan |
+| `video-soya/whey/` | Kenapa budak gym pilih soy protein, bukan whey | Animasi siap, belum ada suara |
 | `video-puting/` | Kenapa lelaki ada puting | Siap |
 
 ## Yang tiada dalam repo ini

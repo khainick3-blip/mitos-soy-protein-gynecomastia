@@ -1,0 +1,35 @@
+"""Garis masa: setiap babak, setiap perkataan (tanpa tag emosi), daripada penjajaran huruf ElevenLabs."""
+import json, re, subprocess, numpy as np
+from id import ID
+SR=44100; JEDA={i:.3 for i in ID}|{'amir':.4,'beg':1.0}
+GANTI={'bègg':'beg'}; t=.15; out=[]; trek=[np.zeros(int(.15*SR))]
+for i in ID:
+    y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'suara/{i}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
+    e=np.sqrt(np.convolve(y**2,np.ones(882)/882,'same')); a=max(0,np.where(e>.008)[0][0]/SR-.05); b=min(len(y)/SR,np.where(e>.008)[0][-1]/SR+.10)
+    d=json.load(open(f'suara/{i}.json')); C,S,E=(d[k] for k in('characters','character_start_times_seconds','character_end_times_seconds'))
+    w=[]; cur=None; tag=False
+    for c,s,z in zip(C,S,E):
+        if c=='[': tag=True
+        if tag:
+            if c==']': tag=False
+            continue
+        if c.isspace():
+            if cur: w.append(cur); cur=None
+            continue
+        if cur is None: cur=['',s,z,[]]
+        cur[0]+=c; c.isalpha() and cur[3].append((s,z))
+        if c.isalnum() or c in 'è': cur[2]=z
+    if cur: w.append(cur)
+    W=[]
+    for x,s,z,h in w:
+        for k,v in GANTI.items(): x=x.replace(k,v)
+        W.append({'w':x,'a':round(t+max(0,s-a),3),'b':round(t+max(0,min(z,b)-a),3),'h':[[round(t+max(0,p-a),3),round(t+max(0,q-a),3)] for p,q in h]})
+    seg=y[int(a*SR):int(b*SR)].copy(); n=int(.008*SR); seg[:n]*=np.linspace(0,1,n); seg[-n*3:]*=np.linspace(1,0,n*3)
+    dur=len(seg)/SR; out.append({'id':i,'mula':round(t,3),'suara_tamat':round(t+dur,3),'tamat':round(t+dur+JEDA[i],3),'kata':W}); trek+= [seg,np.zeros(int(JEDA[i]*SR))]; t+=dur+JEDA[i]
+out[0]['mula']=0; Y=np.concatenate(trek); json.dump({'jumlah':round(len(Y)/SR,3),'babak':out},open('masa.json','w'),ensure_ascii=False,indent=1)
+import wave; f=wave.open('narasi.wav','wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(Y,-1,1)*32767).astype('<i2').tobytes()); f.close()
+print('jumlah',round(len(Y)/SR,2))
+for o in out: print(o['id'],o['mula'],o['tamat'],len(o['kata']),' '.join(x['w'] for x in o['kata'])[:60])
+# semak: bunyi pada setiap perkataan
+e=np.sqrt(np.convolve(Y**2,np.ones(882)/882,'same')); senyap=[(x['w'],x['a']) for o in out for x in o['kata'] if e[int(x['a']*SR):max(int(x['b']*SR),int(x['a']*SR)+1)].max()<.02]; print('perkataan tanpa bunyi:',senyap)
+print('tertib rosak:',[(p['w'],q['w']) for o in out for p,q in zip(o['kata'],o['kata'][1:]) if q['a']<p['b']-.001])

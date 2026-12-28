@@ -2,7 +2,7 @@ import { BY, E, H, HI, K, KU, ME, P, PU, TAU, W, alpha, at, cahaya, clamp, cop, 
 import { MEJA, kertas, studio } from './prop.mjs'; import { bob, pek } from './bob.mjs'; import { kucing, zzz } from './kucing.mjs';
 const kelip = (t, f = 0) => ((t + f) % 3.1) < .12 ? 1 : 0, goyang = (t, h, a, p = 0) => Math.sin(t * h * TAU + p) * a, k = kata;
 export const EV = []; const ev = (t, id, g = 0, o = {}) => EV.push({ t, id, g, ...o });
-export const NOTA = { hook: 'Video gurauan. Kucing bukan makanan 🧡' , penjuru: 'Oyen watak rekaan · andaian berat 4 kg' };
+export const NOTA = { hook: 'Video gurauan. Kucing bukan makanan 🧡' , penjuru: 'Kucing sebenar: Melisa · andaian berat 4 kg' };
 export function gelanggang(c, t, warna = '#3A1B6E') { c.drawImage(simpan('gel' + warna, x => { x.fillStyle = grad(x, '#0B0618', warna, 0, 1000); x.fillRect(0, 0, W, H); const r = rng(8); for (let j = 0; j < 3; j++) for (let i = 0; i < 13; i++) { const X = i * 90 + (j % 2) * 45 + r() * 20 - 20, Y = 640 + j * 74; fill(x, ell(X, Y, 34, 40), ['#1B0F38', '#160B2E', '#110824'][j]); fill(x, ell(X, Y + 88, 62, 60), ['#1B0F38', '#160B2E', '#110824'][j]); }
     x.fillStyle = grad(x, '#5A62A8', '#1A1438', 1010, H); x.beginPath(); x.moveTo(-60, 1010); x.lineTo(W + 60, 1010); x.lineTo(W + 260, H); x.lineTo(-260, H); x.fill(); fill(x, ell(540, 1190, 330, 92), '#ffffff14'); garis(x, 0, 1010, W, 1010, '#0C0720', 12); }), 0, 0);
   for (const [i, x] of [250, 830].entries()) { c.save(); c.globalAlpha *= .16; const a = Math.sin(t * .8 + i * 2) * 70; c.fillStyle = '#FFF2B8'; c.beginPath(); c.moveTo(x - 26, -20); c.lineTo(x + 26, -20); c.lineTo(x + 230 + a, 1220); c.lineTo(x - 230 + a, 1220); c.fill(); c.restore(); }
@@ -23,7 +23,7 @@ export const B = {
     tajuk(c, 'PENJURU MERAH', 540, 170, 96, pop(t, m) * (1 - pr(t, hj - .2, .15)), { bg: ME }); tajuk(c, 'PENJURU HIJAU', 540, 170, 96, pop(t, hj), { bg: HI });
     const X = lerp(400, 268, g), S = lerp(1.12, .84, g), lompat = pop(t, o - .12, .42), dn = t < o + .4 ? Math.abs(goyang(t, 1.6, 0)) : tdr ? 0 : Math.abs(goyang(t, 1.5, 22));
     kucing(c, { x: X, y: lerp(2760, 1210, lompat) - dn, s: S, t, e: tdr && t < sp ? 'tidur' : t >= sp ? 'kejut' : t < kr ? 'garang' : 'bosan', sarung: 1, kepala: tdr && t < sp ? .14 : goyang(t, 1.5, .05), pandang: t >= sp ? [16, 0] : [0, 0], mulut: t > o && t < o + .45 ? .8 : 0 });
-    if (tdr && t < sp) zzz(c, X - lerp(330, -150, g) * S, 1210 - 520 * S, t, pop(t, td)); at(c, 0, 0, 1, 0, q => kad(q, lerp(838, 268, g), lerp(560, 480, g), pop(t, kg) * lerp(1, .84, g), .04, ME, 'OYEN', '4 KG', t > td ? 'Kerja: TIDUR' : 'Kerja: ...'));
+    if (tdr && t < sp) zzz(c, X - lerp(330, -150, g) * S, 1210 - 520 * S, t, pop(t, td)); at(c, 0, 0, 1, 0, q => kad(q, lerp(838, 268, g), lerp(560, 480, g), pop(t, kg) * lerp(1, .84, g), .04, ME, 'LISSA', '4 KG', t > td ? 'Kerja: TIDUR' : 'Kerja: ...'));
     if (t > sp - .12) { const j = pr(t, sp - .12, .24, E.in), hen = t > sp + .12 ? Math.exp(-(t - sp - .12) / .1) : 0; cahaya(c, 812, 900, 460 * pop(t, sp + .1), '#9BFFB5aa'); at(c, 812, 1214, [1 + hen * .14, 1 - hen * .12], 0, q => pek(q, 0, lerp(-1500, 0, j), 1.5, goyang(t, .6, .015), 'v1')); kad(c, 812, 480, pop(t, hz) * .84, -.04, HI, 'SOY PROTEIN', 'HAZIM KHALIM', 'Kerja: PROTEIN'); }
     if (t > sp && t < sp + .3) { c.fillStyle = `rgba(255,255,255,${.6 * (1 - (t - sp) / .3)})`; c.fillRect(0, 0, W, H); } },
 };

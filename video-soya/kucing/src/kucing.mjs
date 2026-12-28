@@ -1,5 +1,5 @@
 // Lissa: putih, mata biru, telinga besar kelabu-coklat, hidung pink bergaris gelap (ikut video sebenar). Asal = tengah tapak kaki, tinggi lebih kurang 620. e: bosan|kejut|garang|tidur|gaya|senyum|sedih
-import { K, KU, ME, P, TAU, at, ell, fill, garis, ink, lerp, poly, rr, stroke, teks } from './lib.mjs';
+import { BI, K, KU, ME, P, TAU, at, ell, fill, garis, ink, lerp, poly, rr, stroke, teks } from './lib.mjs';
 const O = '#FAF7F4', G = '#F1EBE6', T = '#BFAAA0', DAHI = '#CBBEB6', C = '#FFFFFF', PINK = '#F7A9A6';
 export function kucing(c, { x = 0, y = 0, s = 1, t = 0, e = 'bosan', kepala = 0, pandang = [0, 0], kelip = 0, sarung = 0, mulut = 0, cakar = 0, napas = 1, tali = 1, separuh = 0 }) {
   const nf = Math.sin(t * 2.1) * napas; at(c, x, y, s, 0, q => {
@@ -31,3 +31,10 @@ export function kucing(c, { x = 0, y = 0, s = 1, t = 0, e = 'bosan', kepala = 0,
       if (e === 'gaya') { for (const d of [-1, 1]) ink(h, rr(d * 76 - 58, -134, 116, 66, 22), '#17121F', 8); garis(h, -20, -112, 20, -112, K, 14); for (const d of [-1, 1]) garis(h, d * 76 - 30, -120, d * 76 - 6, -90, '#ffffff66', 9); garis(h, 134, -112, 184, -130, K, 11); garis(h, -134, -112, -184, -130, K, 11); }
     }); }); }
 export function zzz(c, x, y, t, k = 1) { for (let i = 0; i < 3; i++) { const u = (t * .45 + i / 3) % 1; at(c, x + u * 110 + Math.sin(u * 7) * 14, y - u * 190, k * (.5 + u * .8), .15, q => { q.globalAlpha *= Math.min(1, (1 - u) * 2.2, u * 6); teks(q, 'Z', 0, 0, 92, { f: 'Tajuk', o: K, ow: 20, col: '#CFE8FF' }); }); } }
+
+export function hati(c, t, a, x, y, n = 7) { for (let i = 0; i < n; i++) { const u = ((t - a) * .7 + i / n) % 1; if (t - a < i * .08) continue; const g = i * 2.4; at(c, x + Math.cos(g) * (90 + u * 170), y - u * 260 + Math.sin(g) * 60, .55 + (i % 3) * .2, Math.sin(t * 3 + i) * .3, z => { z.globalAlpha *= Math.min(1, (1 - u) * 2, u * 8); ink(z, P(p => { p.moveTo(0, 30); p.bezierCurveTo(-60, -10, -30, -50, 0, -20); p.bezierCurveTo(30, -50, 60, -10, 0, 30); }), ['#FF4F8B', KU, '#FF8DBB'][i % 3], 6); }); } }
+// Ayam jiran. Asal = tapak kaki, tinggi lebih kurang 470
+export function ayam(c, x, y, s, t, sarung = 0) { at(c, x, y, s, Math.sin(t * 6) * .03, q => { const kp = Math.sin(t * 9) * 8; for (const d of [-1, 1]) { garis(q, d * 44, -90, d * 46, -8, K, 26); garis(q, d * 44, -90, d * 46, -8, '#F39C12', 12); for (const k of [-26, 0, 26]) { garis(q, d * 46, -8, d * 46 + k, 6, K, 20); garis(q, d * 46, -8, d * 46 + k, 6, '#F39C12', 8); } }
+    for (const [a, b] of [[190, -300], [214, -250], [200, -200]]) ink(q, ell(150, b + 10, 80, 26, -.7), '#7A3B1E', 8); ink(q, P(p => { p.moveTo(-60, -330); p.bezierCurveTo(-170, -280, -170, -70, 0, -66); p.bezierCurveTo(170, -66, 200, -220, 120, -250); p.bezierCurveTo(70, -260, 70, -320, 50, -350); p.closePath(); }), '#C8642B', 9);
+    at(q, -10, -330 + kp * .4, 1, kp * .006, h => { for (const [X, Y, R] of [[-34, -104, 24], [0, -122, 28], [34, -104, 24]]) ink(h, ell(X, Y, R), ME, 8); ink(h, ell(0, -40, 78, 74), '#D9793A', 9); ink(h, P(p => { p.moveTo(-70, -48); p.lineTo(-126, -26); p.lineTo(-66, -12); p.closePath(); }), KU, 8); ink(h, ell(-58, 14, 17, 26), ME, 7); for (const X of [-34, 22]) { ink(h, ell(X, -52, 20), '#fff', 6); fill(h, ell(X - 5, -50, 9), K); garis(h, X - 24, X < 0 ? -86 : -76, X + 24, X < 0 ? -72 : -88, K, 10); } });
+    for (const d of [-1, 1]) { const X = d < 0 ? -140 : 128, Y = -190 + Math.sin(t * 8 + d) * 14; ink(q, ell(d * 84, -190, 62, 40, d * .4), '#A34C1E', 8); if (sarung) { ink(q, ell(X, Y, 56, 52), BI, 9); ink(q, ell(X - d * 40, Y + 6, 22, 27), BI, 8); } } }); }

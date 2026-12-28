@@ -5,7 +5,7 @@ Kod untuk video pendek 1080x1920 dalam Bahasa Melayu. Animasi dilukis dengan Nod
 | Folder | Video | Status |
 |---|---|---|
 | `video-soya/` | Mitos soy protein dan gyno | Siap |
-| `video-soya/kucing/` | Soy protein lawan kucing | Dalam pembuatan |
+| `video-soya/kucing/` | Soy protein lawan kucing | Siap |
 | `video-puting/` | Kenapa lelaki ada puting | Siap |
 
 ## Yang tiada dalam repo ini

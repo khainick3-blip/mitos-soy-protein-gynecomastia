@@ -75,11 +75,10 @@ export const B = {
     if (z > 0) { cahaya(c, 206, 980, 440 * z, '#FFE27Abb'); gambar(c, 'shaker_koko', 206, MEJA + 70, 540 * pop(t, ng), goyang(t, 1.3, .04)); }
     if (t < bl - .1) { tajuk(c, 'PASAL RASA...', 540, 186, 104, pop(t, m + .05)); tajuk(c, 'AKU MENGAKU', 540, 320, 112, pop(t, ak), { col: KU }); } else if (t < ng - .05) { tajuk(c, 'BLEND DENGAN', 540, 170, 84, pop(t, bl)); [['KOKO', ko, '#FFB46B'], ['PISANG', ps, KU], ['AIS', ai, '#BDEBFF']].forEach(([s, a, col], i) => tajuk(c, s, [190, 540, 876][i], 296, 88, pop(t, a), { col, max: 330 })); } else tajuk(c, 'BARU NGAM!', 540, 240, 146, pop(t, ng), { col: '#8CF08F' }); },
 
-  produk(c, t) { studio(c); const m = BY.produk.mula, e = k('produk', 5), p = k('produk', 9), n = k('produk', 12), a = k('produk', 16), al = pr(t, a - .12, .3, E.io);
-    if (al < 1) { alpha(c, 1 - al, q => { tajuk(q, 'SOY PROTEIN', 540, 180, 92, pop(t, m + .1) * (1 - pr(t, e - .15, .15))); tajuk(q, 'HAZIM KHALIM', 540, 300, 96, pop(t, k('produk', 3)) * (1 - pr(t, e - .15, .15)), { col: KU }); if (t > e - .2) { kad(q, 270, 260, pop(t, e) * .9, -.04, PU, '40g', 'serbuk'); if (t > p - .1) kad(q, 742, 270, pop(t, n - .25) * 1.1, .03, KU, '±35g', 'protein'); } }); }
-    if (al > 0) alpha(c, al, q => pancar(q, t, '#8E1730', '#2A0510', '#A8223F', 800));
-    bob(c, { t, x: 600, s: .98, v: 'v1', e: [[m, 'gembira'], [e, 'yakin'], [n, 'kagum'], [a - .1, 'serius']], g: [[m, 'pegang'], [e, 'persembah'], [n, 'bagus'], [a - .1, 'silang']] }); mejaDepan(c);
-    if (al < 1) pek(c, 180, MEJA + 40, .98 * pop(t, e - .1) * (1 - al), -.03, 'v1'); if (al > 0) { tajuk(c, 'ALAH SOYA?', 540, 200, 110, pop(t, a), { col: KU }); cop(c, 'JANGAN AMBIL', 540, 1180, 78, pr(t, k('produk', 18), .2, E.in), { bg: PU, col: K, rot: -.04 }); at(c, 190, 640, pop(t, a + .1), -.05, q => { ink(q, P(p => { p.moveTo(0, -150); p.lineTo(160, 120); p.lineTo(-160, 120); p.closePath(); }), KU, 16); garis(q, 0, -62, 0, 30, K, 30); fill(q, ell(0, 78, 18), K); }); } },
+  produk(c, t) { studio(c); const m = BY.produk.mula, e = k('produk', 5), p = k('produk', 9), n = k('produk', 12);
+    if (t < e) { tajuk(c, 'SOY PROTEIN', 540, 180, 92, pop(t, m + .1) * (1 - pr(t, e - .15, .15))); tajuk(c, 'HAZIM KHALIM', 540, 300, 96, pop(t, k('produk', 3)) * (1 - pr(t, e - .15, .15)), { col: KU }); }
+    if (t > e - .2) { kad(c, 270, 260, pop(t, e) * .9, -.04, PU, '40g', 'serbuk'); if (t > p - .1) kad(c, 742, 270, pop(t, n - .25) * 1.1, .03, KU, '±35g', 'protein'); }
+    bob(c, { t, x: 600, s: .98, v: 'v1', e: [[m, 'gembira'], [e, 'yakin'], [n, 'kagum']], g: [[m, 'pegang'], [e, 'persembah'], [n, 'bagus']] }); mejaDepan(c); pek(c, 180, MEJA + 40, .98 * pop(t, e - .1), -.03, 'v1'); },
 
   beg(c, t) { const m = BY.beg.mula, dm = k('beg', 3), kp = k('beg', 4), tk = k('beg', 6), bg = k('beg', 7), v = pr(t, kp - .15, .35, E.io);
     if (v < 1) { gim(c, t); lampu(c, 540, 1260, 420, .4); orang(c, { x: 540, y: lantai, s: 1, e: 'gelak', kepala: goyang(t, 1.1, .05), lh: [-206, -640 + goyang(t, 1.6, 16)], rh: [150, -330], pegang: q => perut(q, .3, { baju: PU, t: 0, e: 'gembira', bendera: pop(t, dm - .25) }) }); pek(c, 190, 1330, 1.0 * pop(t, m + .05), -.04, 'v1');
@@ -98,5 +97,5 @@ function barbelBelakang(c, x, y, s, L, col) { at(c, x, y, s, 0, q => barbel(q, 0
   const b = k('harga', 4), so = k('harga', 8); ev(k('harga', 1), 'sk-cash-register-closing', -1); for (let i = 0; i < 6; i++) ev(b + i * (k('harga', 6) + .3 - b) / 5 + .2, 'impact-heavy-soft', 1, { r: 1 + i * .06 }); ev(so + .35, 'sk-stadium-crowd-applause', -6);
   ev(k('jujur', 2), 'sk-crowd-clapping', -7); ev(k('jujur', 4), 'transform-deflate', -3); ev(k('jujur', 7), 'notification-failure-deflate', 0); ev(k('jujur', 8), 'tone-step-5', 1);
   ev(k('rasa', 0), 'sk-vinyl-scratch', -3); for (const i of [6, 7, 8]) ev(k('rasa', i) + .3, 'pop-large-bubble', 0, { r: .8 }); ev(k('rasa', 8) + .3, 'sk-tight-snare-drumroll', -4); ev(k('rasa', 9), 'sk-victory-fanfare-sting', -5);
-  ev(k('produk', 3), 'tone-step-3'); ev(k('produk', 12) - .1, 'data-number-land', 1); ev(k('produk', 18) + .18, 'impact-deep-hard', 0);
+  ev(k('produk', 3), 'tone-step-3'); ev(k('produk', 12) - .1, 'data-number-land', 1);
   ev(k('beg', 3) - .2, 'move-bounce', -2); ev(k('beg', 4) - .1, 'whoosh-slow-medium', 0); ev(k('beg', 7) + .05, 'sk-cash-register-closing', 0); ev(k('beg', 9) + .1, 'sk-victory-fanfare-sting', -4); }

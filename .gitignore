@@ -1,0 +1,33 @@
+# pakej dan cache
+node_modules
+__pycache__/
+*.pyc
+.env*
+*.log
+
+# hasil binaan (boleh dijana semula)
+uji/
+hasil/
+video-puting/build/*
+!video-puting/build/*.mjs
+!video-puting/build/*.py
+video-puting/build/sb.sebelum.mjs
+video-puting/audio/tmp/
+campuran.wav
+muzik.wav
+muzik_mentah.wav
+narasi.wav
+video-puting/audio/*.wav
+
+# belum diluluskan untuk repo awam: rakaman suara
+video-soya/suara/
+video-soya/suara-*.mp3
+video-soya/kucing/suara/
+video-puting/audio/raw/
+
+# belum diluluskan untuk repo awam: watak Bob Lee, gambar pek, dan kod yang disalin daripada fail kerja dalaman
+rig
+rig_ubah
+bob.mjs
+video-soya/mulut.py
+video-soya/fonem.py

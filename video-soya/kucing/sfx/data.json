@@ -1,0 +1,102 @@
+{
+ "cinematic-drum-big": {
+  "at": 0.011,
+  "bawah": -8
+ },
+ "data-number-land": {
+  "at": 0.011,
+  "bawah": -2
+ },
+ "impact-deep-hard": {
+  "at": 0.01,
+  "bawah": -7
+ },
+ "impact-heavy-soft": {
+  "at": 0.018,
+  "bawah": -4
+ },
+ "impact-medium-soft": {
+  "at": 0.013,
+  "bawah": -3
+ },
+ "move-bounce": {
+  "at": 0.011,
+  "bawah": -3
+ },
+ "move-spring": {
+  "at": 0,
+  "bawah": -3
+ },
+ "notification-failure-deflate": {
+  "at": 0.002,
+  "bawah": -3
+ },
+ "pop-large-bubble": {
+  "at": 0.011,
+  "bawah": -2
+ },
+ "pop-large-in": {
+  "at": 0.011,
+  "bawah": -2
+ },
+ "pop-large-out": {
+  "at": 0.012,
+  "bawah": -2
+ },
+ "pop-medium-bubble": {
+  "at": 0.011,
+  "bawah": -2
+ },
+ "pop-small-bubble": {
+  "at": 0.01,
+  "bawah": -2
+ },
+ "pop-small-in": {
+  "at": 0.01,
+  "bawah": -2
+ },
+ "pop-small-out": {
+  "at": 0.011,
+  "bawah": -2
+ },
+ "props-book-close": {
+  "at": 0.052,
+  "bawah": -3
+ },
+ "props-page-turn": {
+  "at": 0,
+  "bawah": -3
+ },
+ "props-tape": {
+  "at": 0,
+  "bawah": -3
+ },
+ "tone-step-3": {
+  "at": 0,
+  "bawah": -2
+ },
+ "tone-step-5": {
+  "at": 0,
+  "bawah": -2
+ },
+ "transform-deflate": {
+  "at": 0,
+  "bawah": -3
+ },
+ "whoosh-fast-medium": {
+  "at": 0.096,
+  "bawah": -3
+ },
+ "whoosh-medium-hard": {
+  "at": 0.201,
+  "bawah": -4
+ },
+ "whoosh-medium-medium": {
+  "at": 0.209,
+  "bawah": -3
+ },
+ "whoosh-slow-medium": {
+  "at": 0.438,
+  "bawah": -3
+ }
+}

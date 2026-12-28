@@ -1,0 +1,14 @@
+import fs from 'fs';
+import { createCanvas, C, grain, fill, rr } from '../src/lib.mjs';
+import { put, evo, sry, amir } from '../src/chars.mjs';
+const c=createCanvas(1080,1920),x=c.getContext('2d');
+x.fillStyle=C.mint;x.fillRect(0,0,1080,1920);
+put(x,{x:170,y:430,s:1.05,who:'kiri',look:[.3,.2],lpose:'open',lh:[-120,-230],talk:.6});
+put(x,{x:440,y:430,s:1.05,who:'kanan',look:[-.3,.2],mouth:'flat'});
+evo(x,{x:800,y:690,s:.92,talk:.0,hold:'glass',rh:[-150,-400],clip:true});
+fill(x,rr(0,720,1080,1200,0),C.blue);
+sry(x,{x:200,y:1200,s:.98,mouth:'smile',rpose:'open',mega:false});
+amir(x,{x:680,y:1560,s:.95,look:[0,.6],faces:1,armR:'brush',mouth:'foam',t:.3});
+put(x,{x:180,y:1660,s:1.0,who:'kanan',helmet:true,mouth:'grin',lh:[-120,-260],lpose:'thumb'});
+grain(x,.5);
+fs.writeFileSync('build/sheet.png',c.toBuffer('image/png'));
